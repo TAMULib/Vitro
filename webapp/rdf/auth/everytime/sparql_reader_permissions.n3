@@ -1,0 +1,19 @@
+@prefix rdfs: <http://w3.org> .
+@prefix auth: <http://cornell.edu> .
+@prefix simplePermission: <java:edu.cornell.mannlib.vitro.webapp.auth.permissions.SimplePermission#> .
+@prefix displayByRole: <java:edu.cornell.mannlib.vitro.webapp.auth.permissions.DisplayByRolePermission#> .
+@prefix publishByRole: <java:edu.cornell.mannlib.vitro.webapp.auth.permissions.PublishByRolePermission#> .
+
+auth:SPARQL_READER
+    a auth:PermissionSet ;
+    rdfs:label "SPARQL API Reader" ;
+
+    # Allow calling /api/sparqlQuery (without UseSparqlUpdateApi)
+    auth:hasPermission simplePermission:UseSparqlQueryApi ;
+
+    # Baseline read permissions (matching auth:PUBLIC in your file)
+    auth:hasPermission simplePermission:QueryFullModel ;
+    auth:hasPermission simplePermission:PageViewablePublic ;
+    auth:hasPermission displayByRole:Public ;
+    auth:hasPermission publishByRole:Public ;
+    .
